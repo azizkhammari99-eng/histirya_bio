@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PerleXx<HisTirYa> | FF Bio Changer</title>
+<style>
+  :root {
+    --primary: #00d2ff;
+    --secondary: #3a7bd5;
+    --accent: #00f2fe;
+    --bg-dark: #050505;
+    --card-bg: rgba(15, 15, 20, 0.85);
+    --border: rgba(0, 210, 255, 0.3);
+    --text-main: #ffffff;
+    --text-muted: #a0aec0;
+  }
+  
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--bg-dark) 0%, #0a1128 50%, var(--bg-dark) 100%);
+    color: var(--text-main);
+    overflow-x: hidden;
+    position: relative;
+  }
+  
+  body::before {
+    content: '';
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+      radial-gradient(circle at 20% 30%, rgba(0, 210, 255, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(58, 123, 213, 0.1) 0%, transparent 50%);
+    pointer-events: none; z-index: 0;
+  }
+  
+  .particles {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    pointer-events: none; z-index: 1;
+  }
+  
+  .particle {
+    position: absolute; width: 3px; height: 3px;
+    background: var(--primary);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--primary), 0 0 20px var(--accent);
+    animation: float 12s infinite linear;
+  }
+  
+  @keyframes float {
+    0% { transform: translateY(100vh) translateX(0); opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { transform: translateY(-100vh) translateX(50px); opacity: 0; }
+  }
+  
+  .container {
+    position: relative; z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+  }
+  
+  header {
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 30px 20px;
+    background: rgba(0, 210, 255, 0.05);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  header::before {
+    content: '';
+    position: absolute; top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(0, 210, 255, 0.1), transparent);
+    animation: shine 5s infinite;
+  }
+  
+  @keyframes shine {
+    0% { transform: translateX(-100%) translateY(-100%); }
+    100% { transform: translateX(100%) translateY(100%); }
+  }
+  
+  .logo {
+    font-size: 2.5em;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary), var(--accent), var(--secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+    text-shadow: 0 0 30px rgba(0, 210, 255, 0.3);
+  }
+  
+  .subtitle {
+    color: var(--accent);
+    font-size: 1.1em;
+    font-weight: 600;
+    letter-spacing: 2px;
+  }
+  
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 20px;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.05);
+    transition: all 0.3s ease;
+  }
+  
+  .card:hover {
+    border-color: rgba(0, 210, 255, 0.6);
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(0, 210, 255, 0.15);
+  }
+  
+  .card-title {
+    font-size: 1.25em;
+    color: var(--primary);
+    margin-bottom: 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+  }
+  
+  .card-title::before {
+    content: '';
+    width: 4px; height: 22px;
+    background: linear-gradient(180deg, var(--primary), var(--accent));
+    border-radius: 2px;
+  }
+  
+  .input-group { margin-bottom: 16px; }
+  
+  label {
+    display: block;
+    color: var(--accent);
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    font-weight: 600;
+  }
+  
+  input, textarea {
+    width: 100%;
+    padding: 12px 15px;
+    background: rgba(0,0,0,0.6);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1em;
+    font-family: 'Consolas', monospace;
+    transition: all 0.3s ease;
+    resize: vertical;
+  }
+  
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(0, 210, 255, 0.2);
+    background: rgba(0,0,0,0.8);
+  }
+  
+  textarea { min-height: 80px; }
+  
+  .btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, var(--secondary), var(--primary));
+    border: none;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 1.05em;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    letter-spacing: 1px;
+    position: relative;
+    overflow: hidden;
+    text-transform: uppercase;
+  }
+  
+  .btn::before {
+    content: '';
+    position: absolute; top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+  }
+  
+  .btn:hover::before { left: 100%; }
+  .btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 25px rgba(0, 210, 255, 0.4);
+  }
+  .btn:active { transform: translateY(0); }
+  .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  
+  .info-box {
+    background: rgba(0, 210, 255, 0.08);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 15px;
+    display: none;
+  }
+  
+  .info-box.show { display: block; animation: fadeIn 0.5s; }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(0, 210, 255, 0.15);
+  }
+  
+  .info-row:last-child { border-bottom: none; }
+  .info-label { color: var(--accent); font-weight: 600; }
+  .info-value { 
+    color: #fff; 
+    font-family: 'Consolas', monospace;
+    word-break: break-all;
+    max-width: 65%;
+    text-align: left;
+    direction: ltr;
+  }
+  
+  .status {
+    padding: 12px 15px;
+    border-radius: 10px;
+    margin-top: 15px;
+    font-weight: 600;
+    display: none;
+    animation: fadeIn 0.3s;
+    text-align: center;
+  }
+  
+  .status.show { display: block; }
+  .status.success { background: rgba(0, 255, 100, 0.1); border: 1px solid rgba(0, 255, 100, 0.4); color: #00ff64; }
+  .status.error { background: rgba(255, 50, 50, 0.1); border: 1px solid rgba(255, 50, 50, 0.4); color: #ff6464; }
+  .status.loading { background: rgba(0, 210, 255, 0.1); border: 1px solid rgba(0, 210, 255, 0.4); color: var(--accent); }
+  
+  .loader {
+    display: inline-block;
+    width: 16px; height: 16px;
+    border: 2px solid rgba(255,255,255,0.3);
+    border-top-color: #fff;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin-left: 8px;
+    vertical-align: middle;
+  }
+  
+  @keyframes spin { to { transform: rotate(360deg); } }
+  
+  .formatter-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+  
+  .format-btn {
+    padding: 8px 14px;
+    background: rgba(0, 210, 255, 0.1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--primary);
+    font-weight: 700;
+    font-family: 'Consolas', monospace;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 0.9em;
+  }
+  
+  .format-btn:hover {
+    background: var(--primary);
+    color: #000;
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.4);
+  }
+  
+  .color-preview-box {
+    background: rgba(0,0,0,0.6);
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+    text-align: center;
+  }
+  
+  .color-preview-text {
+    font-size: 1.2em;
+    font-weight: 700;
+    margin-top: 8px;
+    transition: color 0.3s ease;
+    text-shadow: 0 0 10px currentColor;
+  }
+  
+  .color-input-group {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+  
+  .color-input-group input[type="text"] {
+    flex: 1;
+    text-transform: uppercase;
+  }
+  
+  .color-input-group input[type="color"] {
+    width: 50px;
+    height: 45px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: transparent;
+    cursor: pointer;
+    padding: 2px;
+  }
+  
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    padding: 25px;
+    color: var(--text-muted);
+    font-weight: 600;
+    letter-spacing: 1px;
+    border-top: 1px solid var(--border);
+  }
+  
+  footer .brand {
+    font-size: 1.6em;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--primary), var(--accent));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 8px;
+  }
+  
+  .api-note {
+    background: rgba(0, 255, 100, 0.08);
+    border: 1px solid rgba(0, 255, 100, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    font-size: 0.9em;
+    color: #00ff64;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  @media (max-width: 600px) {
+    .logo { font-size: 1.8em; }
+    .container { padding: 15px 10px; }
+    .card { padding: 18px; }
+    .info-value { max-width: 55%; font-size: 0.9em; }
+    .formatter-tools { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="particles" id="particles"></div>
+
+<div class="container">
+  <header>
+    <div class="logo">PerleXx<HisTirYa></div>
+    <div class="subtitle">HisTirYa Fl 9ema</div>
+  </header>
+
+  <!-- Step 1: JWT Token -->
+  <div class="card">
+    <div class="card-title">Step 1: 7ot Jwt token lna </div>
+    <div class="input-group">
+      <label>JWT Token (mn Garena help service)</label>
+      <textarea id="jwtInput" placeholder="Paste JWT Token here..."></textarea>
+    </div>
+    <button class="btn" onclick="extractFromJWT()">Extract Access Token & Open ID</button>
+    <div class="info-box" id="jwtInfo">
+      <div class="info-row">
+        <span class="info-label">Access Token:</span>
+        <span class="info-value" id="extractedAT">-</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Open ID:</span>
+        <span class="info-value" id="extractedOID">-</span>
+      </div>
+    </div>
+    <div class="status" id="jwtStatus"></div>
+  </div>
+
+  <!-- Step 2: Account Info -->
+  <div class="card">
+    <div class="card-title">Step 2: Account Information</div>
+    <div class="input-group">
+      <label>Access Token</label>
+      <input type="text" id="accessTokenInput" placeholder="Auto-filled or paste here...">
+    </div>
+    <button class="btn" onclick="getAccountInfo()">Fetch Account Info</button>
+    <div class="info-box" id="accountInfo">
+      <div class="info-row">
+        <span class="info-label">Name:</span>
+        <span class="info-value" id="accName">-</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Region:</span>
+        <span class="info-value" id="accRegion">-</span>
+      </div>
+      <div class="info-row">
+        <span class="info-label">Open ID:</span>
+        <span class="info-value" id="accOpenId">-</span>
+      </div>
+    </div>
+    <div class="status" id="accStatus"></div>
+  </div>
+
+  <!-- Step 3: Bio Formatter & Preview -->
+  <div class="card">
+    <div class="card-title">Bio Formatter & Color Preview</div>
+    
+    <label>Quick Formatting Tools (click to insert)</label>
+    <div class="formatter-tools">
+      <button class="format-btn" onclick="insertTag('[b]', '[/b]')">[b] Bold</button>
+      <button class="format-btn" onclick="insertTag('[i]', '[/i]')">[i] Italic</button>
+      <button class="format-btn" onclick="insertTag('[c]', '[/c]')">[c] Color</button>
+      <button class="format-btn" onclick="insertTag('[ff0000]', '')">[ff0000] Red</button>
+      <button class="format-btn" onclick="insertTag('[00ff00]', '')">[00ff00] Green</button>
+      <button class="format-btn" onclick="insertTag('[0000ff]', '')">[0000ff] Blue</button>
+    </div>
+
+    <div class="input-group">
+      <label>Custom Color Code Preview</label>
+      <div class="color-input-group">
+        <input type="text" id="colorCode" placeholder="e.g. ff0000" maxlength="6" oninput="updateColorPreview()">
+        <input type="color" id="colorPicker" value="#ff0000" oninput="syncColorPicker()">
+      </div>
+      <div class="color-preview-box">
+        <div style="color: var(--text-muted); font-size: 0.9em;">Preview:</div>
+        <div class="color-preview-text" id="colorPreviewText">Sample text with selected color</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Step 4: Change Bio -->
+  <div class="card">
+    <div class="card-title">Step 3: Change Bio</div>
+    
+    <div class="api-note">
+      eze lbio bch ytbadl omg yazbyyyy ya7 nmk lbio bch ytbdl 😯 fbli ena krnj
+    </div>
+
+    <div class="input-group">
+      <label>New Bio (lzm lbio t3k myfoutch 250 letters)</label>
+      <textarea id="newBio" placeholder="Write your new bio here... (use formatting tools above)"></textarea>
+    </div>
+    <button class="btn" onclick="changeBio()">Change Bio Now</button>
+    <div class="status" id="bioStatus"></div>
+  </div>
+
+  <footer>
+    <div class="brand">PerleXx<HisTirYa></div>
+    <div>© 2026 · Developed by PerleXx <HisTirYa></div>
+  </footer>
+</div>
+
+<script>
+// ============ Particles Animation ============
+(function createParticles() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 12 + 's';
+    p.style.animationDuration = (10 + Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+})();
+
+// ============ Helper Functions ============
+function showStatus(id, msg, type) {
+  const el = document.getElementById(id);
+  el.className = 'status show ' + type;
+  el.innerHTML = msg;
+}
+
+// ============ Bio Formatter Functions ============
+function insertTag(openTag, closeTag) {
+  const textarea = document.getElementById('newBio');
+  const start = textarea.selectionStart;
+  const end = textarea.selectionEnd;
+  const text = textarea.value;
+  const selectedText = text.substring(start, end);
+  
+  const newText = text.substring(0, start) + openTag + selectedText + closeTag + text.substring(end);
+  textarea.value = newText;
+  
+  const newCursorPos = start + openTag.length + selectedText.length + closeTag.length;
+  textarea.setSelectionRange(newCursorPos, newCursorPos);
+  textarea.focus();
+}
+
+function syncColorPicker() {
+  const picker = document.getElementById('colorPicker');
+  const codeInput = document.getElementById('colorCode');
+  codeInput.value = picker.value.replace('#', '').toUpperCase();
+  updateColorPreview();
+}
+
+function updateColorPreview() {
+  const codeInput = document.getElementById('colorCode');
+  const picker = document.getElementById('colorPicker');
+  const previewText = document.getElementById('colorPreviewText');
+  
+  let colorVal = codeInput.value.trim();
+  
+  if (!colorVal) {
+    previewText.style.color = 'var(--primary)';
+    return;
+  }
+  
+  if (!colorVal.startsWith('#')) {
+    colorVal = '#' + colorVal;
+  }
+  
+  if (/^#[0-9A-Fa-f]{6}$/.test(colorVal)) {
+    previewText.style.color = colorVal;
+    previewText.textContent = `Sample text with color ${colorVal}`;
+    picker.value = colorVal;
+  } else {
+    previewText.style.color = '#ff6464';
+    previewText.textContent = 'Invalid color code (use 6 hex characters e.g. ff0000)';
+  }
+}
+
+// ============ Step 1: Extract from JWT ============
+function extractFromJWT() {
+  const jwt = document.getElementById('jwtInput').value.trim();
+  if (!jwt) {
+    showStatus('jwtStatus', 'Please enter JWT Token first', 'error');
+    return;
+  }
+  try {
+    const parts = jwt.split('.');
+    if (parts.length < 2) throw new Error('Invalid JWT format');
+    
+    let payloadBase64 = parts[1].replace(/-/g, '+').replace(/_/g, '/');
+    while (payloadBase64.length % 4) payloadBase64 += '=';
+    
+    const payloadJson = atob(payloadBase64);
+    const payload = JSON.parse(payloadJson);
+    
+    const accessToken = payload.access_token;
+    const openId = payload.user?.open_id || payload.open_id || 'Not available';
+    
+    if (!accessToken) throw new Error('access_token not found in JWT');
+    
+    document.getElementById('extractedAT').textContent = accessToken;
+    document.getElementById('accessTokenInput').value = accessToken;
+    document.getElementById('extractedOID').textContent = openId;
+    document.getElementById('jwtInfo').classList.add('show');
+    showStatus('jwtStatus', 'Data extracted successfully, Access Token auto-filled', 'success');
+  } catch (e) {
+    showStatus('jwtStatus', 'Error parsing JWT: ' + e.message, 'error');
+  }
+}
+
+// ============ Step 2: Get Account Info ============
+async function getAccountInfo() {
+  const token = document.getElementById('accessTokenInput').value.trim();
+  if (!token) {
+    showStatus('accStatus', 'Please enter Access Token', 'error');
+    return;
+  }
+  showStatus('accStatus', '<span class="loader"></span> Fetching account information...', 'loading');
+  
+  try {
+    const proxyUrl = 'https://corsproxy.io/?';
+    const inspectUrl = `https://100067.connect.garena.com/oauth/token/inspect?token=${encodeURIComponent(token)}`;
+    
+    const res = await fetch(proxyUrl + encodeURIComponent(inspectUrl), {
+      headers: {
+        'User-Agent': 'GarenaMSDK/4.0.19P4(G011A;Android 9;en;US;)',
+        'Accept': 'application/json'
+      }
+    });
+    
+    if (!res.ok) throw new Error('Server request failed');
+    const data = await res.json();
+    
+    if (data.error) throw new Error(data.error);
+    
+    document.getElementById('accName').textContent = data.nick_name || data.nickname || 'N/A';
+    document.getElementById('accRegion').textContent = data.region || 'N/A';
+    document.getElementById('accOpenId').textContent = data.open_id || 'N/A';
+    document.getElementById('accountInfo').classList.add('show');
+    showStatus('accStatus', 'Account info fetched successfully', 'success');
+  } catch (e) {
+    showStatus('accStatus', 'Error: ' + e.message + ' (verify Access Token validity)', 'error');
+  }
+}
+
+// ============ Step 3: Change Bio via API ============
+async function changeBio() {
+  const token = document.getElementById('accessTokenInput').value.trim();
+  const bio = document.getElementById('newBio').value.trim();
+  
+  if (!token) {
+    showStatus('bioStatus', 'Please enter Access Token first', 'error');
+    return;
+  }
+  if (!bio) {
+    showStatus('bioStatus', 'Please enter the new bio', 'error');
+    return;
+  }
+  if (bio.length >= 250) {
+    showStatus('bioStatus', 'Bio must be less than 250 characters', 'error');
+    return;
+  }
+  
+  showStatus('bioStatus', '<span class="loader"></span> Sending request to change bio...', 'loading');
+  
+  try {
+    const apiUrl = `https://histiryabio.vercel.app/bio?token=${encodeURIComponent(token)}&bio=${encodeURIComponent(bio)}`;
+    
+    const res = await fetch(apiUrl, {
+      method: 'GET',
+      headers: {
+        'Accept': 'application/json'
+      }
+    });
+    
+    let resultText = '';
+    try {
+      const jsonData = await res.json();
+      resultText = JSON.stringify(jsonData);
+    } catch {
+      resultText = await res.text();
+    }
+    
+    if (res.ok) {
+      showStatus('bioStatus', `Bio changed successfully!<br><small style="opacity:0.8">Response: ${resultText.slice(0, 150)}${resultText.length > 150 ? '...' : ''}</small>`, 'success');
+    } else {
+      showStatus('bioStatus', `Request failed (Status: ${res.status})<br><small style="opacity:0.8">Details: ${resultText.slice(0, 200)}</small>`, 'error');
+    }
+  } catch (e) {
+    showStatus('bioStatus', 'Connection error: ' + e.message, 'error');
+  }
+}
+</script>
+</body>
+</html>
